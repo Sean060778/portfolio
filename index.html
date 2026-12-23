@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean M. Paglinawan | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#fff; --ink:#111827; --soft:#4b5563; --hi:#1d4ed8; }
+  * { box-sizing:border-box; margin:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--ink); font:500 1.05rem/1.6 'Bricolage Grotesque',system-ui,sans-serif; }
+  .wrap { max-width:900px; margin:auto; padding:0 24px; }
+  nav { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 24px; padding-top:20px; }
+  a { color:var(--hi); text-decoration:none; overflow-wrap:anywhere; }
+  a:hover { color:var(--ink); }
+  header { display:flex; justify-content:center; align-items:center; gap:32px; padding:56px 0; }
+  header div { min-width:0; }
+  .resume { display:inline-block; margin-top:12px; font-weight:800; }
+  .photo { width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid var(--hi); flex-shrink:0; }
+  h1 { font-size:clamp(2.4rem,8vw,4.5rem); line-height:.92; font-weight:800; letter-spacing:-.03em; }
+  header p { max-width:34ch; margin-top:8px; font-size:1.3rem; color:var(--soft); }
+  header .title { margin-top:16px; font-size:1.5rem; color:var(--hi); }
+  section { display:grid; grid-template-columns:200px minmax(0,1fr); gap:24px; padding:48px 0; border-top:1px solid #e5e7eb; }
+  h2 { font-size:1.6rem; line-height:1.2; }
+  h3 { color:var(--hi); font-size:1.25rem; }
+  article + article { margin-top:28px; }
+  ul { padding-left:1.1em; }
+  .badges, .gallery { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .badges > *, .gallery > * { scroll-snap-align:start; }
+  .badges > * { flex:0 0 calc((100% - 12px) / 2); }
+  .gallery > * { flex:0 0 100%; }
+  .badges > *, .gallery > * { transition:opacity .6s, scale .6s cubic-bezier(.34,1.56,.64,1); }
+  .badges > .away { opacity:.15; scale:.82; }
+  .slides button, .arrow { transition:translate .25s, scale .15s; }
+  .slides button:first-child:hover, #prev:hover, #gprev:hover { translate:-5px 0; }
+  .slides button:last-child:hover, #next:hover, #gnext:hover { translate:5px 0; }
+  .slides button:active, .arrow:active { scale:.8; }
+  @media (prefers-reduced-motion:reduce) { .badges > *, .gallery > *, .slides button, .arrow { transition:none; } }
+  .carousel { position:relative; padding:0 56px; }
+  .slides button { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; padding:0; border-radius:50%; background:none; color:var(--hi); font:400 2.75rem/1 system-ui,sans-serif; }
+  .slides button:first-child { left:0; }
+  .slides button:last-child { right:0; }
+  .gallery img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; }
+  .badge { display:flex; flex-direction:column; align-items:center; text-align:center; gap:10px; }
+  .badge img { width:120px; height:120px; object-fit:contain; }
+  .badge p { flex:1; font-size:.95rem; }
+  .badge button { background:none; color:var(--hi); font-weight:800; }
+  button, .open { font:inherit; background:var(--hi); color:#fff; border:0; border-radius:6px; padding:8px 16px; cursor:pointer; }
+  dialog { width:min(95vw,1100px); max-height:94vh; margin:auto; padding:0; border:0; border-radius:20px; overflow:auto; background:#fff; color:#111; }
+  dialog::backdrop { background:#000b; }
+  dialog:focus, dialog:focus-visible { outline:none; }
+  #lightbox { background:#111317; }
+  #lightbox .top, #lightbox .bottom { background:#fff; }
+  #lightbox .top, #lightbox .bottom { height:90px; padding-block:8px; overflow:auto; }
+  #lightbox { --view:min(58vh, calc(94vh - 180px)); }
+  #lightbox .view { height:var(--view); }
+  #lightbox.nodesc .view { height:calc(var(--view) + 90px); }
+  #lightbox.nodesc .bottom { display:none; }
+  #gprev, #gnext { top:calc(var(--view) / 2); }
+  .top, .bottom { display:flex; align-items:center; gap:16px; padding:16px 24px; }
+  .check { border:1px solid #ddd; border-radius:10px; padding:6px 14px; }
+  .grow { flex:1; min-width:0; line-height:1.4; }
+  .small { font-size:.85rem; color:#6b7280; }
+  .close, #x { background:#f3f4f6; color:#111; border-radius:50%; width:40px; height:40px; padding:0; flex-shrink:0; }
+  .stage { position:relative; background:#111317; }
+  .view { height:58vh; overflow:auto; padding:8px; }
+  .view img { display:block; width:100%; height:100%; object-fit:contain; cursor:zoom-in; }
+  .view img.zoomed { width:220%; height:220%; cursor:zoom-out; }
+  .arrow { position:absolute; top:50%; transform:translateY(-50%); width:48px; height:48px; border-radius:50%; padding:0; background:none; color:#fff; font:400 2.75rem/1 system-ui,sans-serif; text-shadow:0 0 6px #000; }
+  #prev, #gprev { left:12px; }
+  #next, #gnext { right:24px; }
+  .bottom { flex-wrap:wrap; justify-content:space-between; }
+  .bottom .grow { flex-basis:260px; }
+  .open { background:#f3f4f6; color:#111; border:1px solid #ddd; }
+  .open:hover { color:var(--hi); }
+  @media (max-width:600px) {
+    section { grid-template-columns:minmax(0,1fr); }
+    header { flex-direction:column; text-align:center; padding:32px 0; gap:16px; }
+    header p { margin-inline:auto; }
+    .badges > * { flex-basis:100%; }
+    .carousel { padding:0 44px; }
+    .slides button { width:36px; height:36px; }
+    .photo { width:110px; height:110px; }
+    h1 { font-size:1.7rem; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#certifications">Certifications</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#github">GitHub</a>
+    <a href="#contact">Contacts</a>
+  </nav>
+
+  <header>
+    <!-- PHOTO: your picture is images/profile.png -->
+    <img class="photo" src="images/profile.png" alt="Photo of Sean M. Paglinawan">
+    <div>
+      <h1>Sean M. Paglinawan</h1>
+      <p class="title">4th year - BSIT Student</p>
+      <p>Computer hobbyist who builds IoT projects and mobile apps, tinkers with AI, and keeps it chill. NC II certified.</p>
+      <a class="resume" href="files/Sean_Paglinawan_Resume.pdf" download>Download Resume</a>
+    </div>
+  </header>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li>Computer assembly and troubleshooting</li>
+      <li>Photo editing with Photoshop</li>
+      <li>Video editing with Premiere Pro</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div>
+      <article>
+        <h3>IoT retractable roof for rice drying</h3>
+        <p>A capstone project for solar-powered roof that uses rain and light sensors to close when it rains and reopen when drying conditions return. A mobile app gives status updates, alerts, logs and remote control.</p>
+      </article>
+      <article>
+        <h3>ParrotOS home server</h3>
+        <p>Set up a server to host static demo websites and run a Squid proxy.</p>
+      </article>
+      <article>
+        <h3>This portfolio</h3>
+        <p>A responsive website built with HTML, CSS and JavaScript.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="carousel">
+    <div class="badges">
+      <div class="badge">
+        <img src="https://images.credly.com/images/70d71df5-f3dc-4380-9b9d-f22513a70417/CCNAITN__1_.png" onerror="this.onerror=null;this.src='https://images.credly.com/images/70d71df5-f3dc-4380-9b9d-f22513a70417/linkedin_thumb_CCNAITN__1_.png'" alt="CCNA: Introduction to Networks badge">
+        <p>CCNA: Introduction to Networks (Cisco)</p>
+        <button type="button" data-url="https://www.credly.com/badges/3ef8e2b3-6682-4af3-8b13-c2e0cf3b7931/public_url">Verify</button>
+      </div>
+      <div class="badge">
+        <img src="https://images.credly.com/images/f4ccdba9-dd65-4349-baad-8f05df116443/CCNASRWE__1_.png" onerror="this.onerror=null;this.src='https://images.credly.com/images/f4ccdba9-dd65-4349-baad-8f05df116443/linkedin_thumb_CCNASRWE__1_.png'" alt="CCNA: Switching, Routing, and Wireless Essentials badge">
+        <p>CCNA: Switching, Routing, and Wireless Essentials (Cisco)</p>
+        <button type="button" data-url="https://www.credly.com/badges/dca8cb4e-3300-415f-b7d8-4a326bc92236/public_url">Verify</button>
+      </div>
+      <div class="badge">
+        <img src="https://images.credly.com/images/88316fe8-5651-4e61-a6be-5be1558f049e/image.png" onerror="this.onerror=null;this.src='https://images.credly.com/images/88316fe8-5651-4e61-a6be-5be1558f049e/linkedin_thumb_image.png'" alt="Networking Devices and Initial Configuration badge">
+        <p>Networking Devices and Initial Configuration (Cisco)</p>
+        <button type="button" data-url="https://www.credly.com/badges/22894955-604a-4d15-a3f3-44285b38fc2d/public_url">Verify</button>
+      </div>
+    </div>
+    <div class="slides">
+      <button type="button" data-step="-1" aria-label="Previous certificate">‹</button>
+      <button type="button" data-step="1" aria-label="Next certificate">›</button>
+    </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="carousel">
+    <div class="gallery">
+      <!-- Put your pictures in the images folder -->
+      <a href="images/gallery/gallery1.jpg" target="_blank" rel="noopener"><img src="images/gallery/gallery1.jpg" alt="IoT-Based Retractable Roof System" data-desc="A retractable roof for rice drying areas, protecting against unpredictable rainfall. #capstone #iot #mobileapp #solar"></a>
+      <a href="images/gallery/gallery2.jpg" target="_blank" rel="noopener"><img src="images/gallery/gallery2.jpg" alt="Field Trip 2025" data-desc=""></a>
+    </div>
+    <div class="slides">
+      <button type="button" data-step="-1" aria-label="Previous photo">‹</button>
+      <button type="button" data-step="1" aria-label="Next photo">›</button>
+    </div>
+    </div>
+  </section>
+
+  <section id="github">
+    <h2>GitHub</h2>
+    <p><a href="https://github.com/Sean060778">github.com/Sean060778</a></p>
+  </section>
+
+  <section id="contact">
+    <h2>Contacts</h2>
+    <div>
+      <p>Email: <a href="mailto:seanpaglinawan060778@gmail.com">seanpaglinawan060778@gmail.com</a></p>
+      <p>Facebook: <a href="https://www.facebook.com/Sean.Paglinawan69/" target="_blank" rel="noopener">Sean.Paglinawan69</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/seanmedina/" target="_blank" rel="noopener">Sean Medina</a></p>
+    </div>
+  </section>
+
+</div>
+
+<dialog id="preview" aria-labelledby="name">
+  <div class="top">
+    <span class="check" aria-hidden="true">✓</span>
+    <div class="grow"><div class="small">Cisco, Credly</div><strong id="name"></strong></div>
+    <span class="small" id="count"></span>
+    <button type="button" id="x" aria-label="Close">✕</button>
+  </div>
+  <div class="stage">
+    <div class="view"><img id="big" src="data:," alt="" title="Click to zoom"></div>
+    <button type="button" class="arrow" id="prev" aria-label="Previous">‹</button>
+    <button type="button" class="arrow" id="next" aria-label="Next">›</button>
+  </div>
+  <div class="bottom">
+    <div class="grow"><div id="desc"></div><div class="small">Issued by Cisco</div></div>
+    <a class="open" id="orig" target="_blank" rel="noopener">Open original ↗</a>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Gallery photo">
+  <div class="top">
+    <strong class="grow" id="gtitle"></strong>
+    <span class="small" id="gcount"></span>
+    <button type="button" class="close" id="shut" aria-label="Close">✕</button>
+  </div>
+  <div class="stage">
+    <div class="view"><img id="photo" src="data:," alt="" title="Click to zoom"></div>
+    <button type="button" class="arrow" id="gprev" aria-label="Previous photo">‹</button>
+    <button type="button" class="arrow" id="gnext" aria-label="Next photo">›</button>
+  </div>
+  <div class="bottom">
+    <div class="grow" id="caption"></div>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('.badge button')];
+  const notes = [
+    'Networking basics: IP addressing, Ethernet, and configuring switches, routers and end devices.',
+    'Switching, wired and wireless LAN setup, security practices and redundancy protocols.',
+    'IP addressing schemes, cloud and virtualization, and configuring a small Cisco network.'
+  ];
+  let current = 0;
+
+  // Viewer animation: pop in when opening, slide in from the side when changing
+  function animate(img, dir) {
+    const from = dir ? `translateX(${dir * 80}px) scale(.94)` : 'scale(.85)';
+    img.animate(
+      [{ transform: from }, { transform: 'none' }],
+      { duration: 450, easing: 'cubic-bezier(.22,1,.36,1)' });
+  }
+
+  function show(i) {
+    animate($('big'), $('preview').open ? Math.sign(i - current) : 0);
+    current = (i + buttons.length) % buttons.length;
+    const img = buttons[current].parentElement.querySelector('img');
+    $('big').classList.remove('zoomed');
+    $('big').src = img.src;
+    $('big').alt = img.alt;
+    $('name').textContent = img.alt.replace(/ badge$/, '');
+    $('desc').textContent = notes[current];
+    $('count').textContent = (current + 1) + ' / ' + buttons.length;
+    $('orig').href = buttons[current].dataset.url;
+  }
+
+  // Size and position of the visible picture inside its image box
+  function picture(img) {
+    const scale = Math.min(img.clientWidth / img.naturalWidth, img.clientHeight / img.naturalHeight);
+    const width = img.naturalWidth * scale;
+    const height = img.naturalHeight * scale;
+    return { width, height, left: (img.clientWidth - width) / 2, top: (img.clientHeight - height) / 2 };
+  }
+
+  function zoom(e) {
+    const img = e.currentTarget;
+    const view = img.parentElement;
+
+    // Where you clicked on the picture, from 0 to 1
+    const before = picture(img);
+    const clamp = n => Math.min(1, Math.max(0, n));
+    const x = clamp((e.offsetX - before.left) / before.width);
+    const y = clamp((e.offsetY - before.top) / before.height);
+
+    if (!img.classList.toggle('zoomed')) return;
+
+    // Scroll so the clicked spot is in the middle
+    const after = picture(img);
+    view.scrollLeft = 8 + after.left + x * after.width - view.clientWidth / 2;
+    view.scrollTop = 8 + after.top + y * after.height - view.clientHeight / 2;
+  }
+  $('big').onclick = zoom;
+  $('photo').onclick = zoom;
+
+  const links = [...document.querySelectorAll('.gallery a')];
+  let photo = 0;
+  links.forEach(link => new Image().src = link.href); // preload so changing photos is instant
+
+  function showPhoto(i) {
+    animate($('photo'), $('lightbox').open ? Math.sign(i - photo) : 0);
+    photo = (i + links.length) % links.length;
+    $('photo').classList.remove('zoomed');
+    $('photo').src = links[photo].href;
+    $('photo').alt = links[photo].querySelector('img').alt;
+    $('gtitle').textContent = $('photo').alt;
+    $('caption').textContent = links[photo].querySelector('img').dataset.desc || '';
+    $('lightbox').classList.toggle('nodesc', !$('caption').textContent);
+    $('gcount').textContent = (photo + 1) + ' / ' + links.length;
+  }
+  links.forEach((link, i) => link.onclick = e => {
+    e.preventDefault();
+    showPhoto(i);
+    $('lightbox').showModal();
+  });
+  $('gprev').onclick = () => showPhoto(photo - 1);
+  $('gnext').onclick = () => showPhoto(photo + 1);
+  $('lightbox').onkeydown = e => {
+    if (e.key === 'ArrowLeft') showPhoto(photo - 1);
+    if (e.key === 'ArrowRight') showPhoto(photo + 1);
+  };
+  $('shut').onclick = () => $('lightbox').close();
+
+  // Carousels: arrows on the sides, auto-slide every 5 seconds, loop at the ends
+  document.querySelectorAll('.carousel').forEach(box => {
+    const track = box.firstElementChild;
+
+    // Glide frame by frame so the slide always shows
+    let frame;
+    function glide(target) {
+      cancelAnimationFrame(frame);
+      const from = track.scrollLeft;
+      const began = performance.now();
+      track.style.scrollSnapType = 'none';
+      function tick(now) {
+        const t = Math.min(1, Math.max(0, (now - began) / 700));
+        const eased = 1 - Math.pow(1 - t, 3);
+        track.scrollLeft = from + (target - from) * eased;
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else track.style.scrollSnapType = '';
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function slide(step) {
+      const end = track.scrollWidth - track.clientWidth;
+      if (step > 0 && track.scrollLeft >= end - 2) glide(0);
+      else if (step < 0 && track.scrollLeft <= 2) glide(end);
+      else glide(Math.min(end, Math.max(0, track.scrollLeft + step * (track.firstElementChild.offsetWidth + 12))));
+    }
+
+    // Fade and shrink items that are out of view, so new ones pop in
+    const watch = new IntersectionObserver(
+      items => items.forEach(x => x.target.classList.toggle('away', x.intersectionRatio < 0.6)),
+      { root: track, threshold: 0.6 });
+    [...track.children].forEach(item => watch.observe(item));
+
+    let timer;
+    function start() {
+      clearInterval(timer);
+      timer = setInterval(() => {
+        // Wait while someone is using the carousel or a viewer is open
+        const busy = box.matches(':hover') || box.querySelector(':focus-visible') || document.querySelector('dialog[open]');
+        if (!busy) slide(1);
+      }, 5000);
+    }
+
+    box.querySelectorAll('.slides button').forEach(btn => btn.onclick = () => {
+      slide(Number(btn.dataset.step));
+      start();
+    });
+    start();
+  });
+
+  buttons.forEach((btn, i) => btn.onclick = () => { show(i); $('preview').showModal(); });
+  $('prev').onclick = () => show(current - 1);
+  $('next').onclick = () => show(current + 1);
+  $('x').onclick = () => $('preview').close();
+  $('preview').onkeydown = e => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  };
+</script>
+<script>
+  // Seasonal effects: month number (1 = January, 12 = December) and what falls
+  (() => {
+    const effects = { 1: 'confetti', 10: 'halloween', 12: 'snow' };
+    const effect = effects[new Date().getMonth() + 1];
+    if (!effect) return;
+    const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'];
+
+    const canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;opacity:.7';
+    document.body.append(canvas);
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+    }
+    addEventListener('resize', resize);
+    resize();
+
+    const flakes = Array.from({ length: innerWidth < 600 ? 25 : 60 }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: 1.25 + Math.random() * 2.5,
+      speed: 25 + Math.random() * 40, // pixels per second
+      sway: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      emoji: Math.random() < 0.5 ? '🎃' : '🍂'
+    })).slice(0, effect === 'halloween' ? 20 : 60);
+
+    let last = performance.now();
+    function fall(now) {
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      flakes.forEach(f => {
+        f.y += f.speed * seconds;
+        f.sway += seconds;
+        f.x += Math.sin(f.sway) * 20 * seconds;
+        if (f.y > canvas.height + 30) {
+          f.y = -30;
+          f.x = Math.random() * canvas.width;
+        }
+        if (effect === 'halloween') {
+          ctx.font = `${10 + f.r * 4}px system-ui`;
+          ctx.fillText(f.emoji, f.x, f.y);
+        } else if (effect === 'confetti') {
+          ctx.fillStyle = f.color;
+          ctx.fillRect(f.x, f.y, f.r * 2.5, f.r * 4 * Math.abs(Math.sin(f.sway * 3)) + 1); // flips as it falls
+        } else {
+          ctx.fillStyle = 'rgba(125, 180, 240, .7)';
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      requestAnimationFrame(fall);
+    }
+    requestAnimationFrame(fall);
+  })();
+</script>
+</body>
+</html>
