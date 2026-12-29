@@ -109,6 +109,10 @@
   .btn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .dark .btn { background:#2563eb; }
   #progress { position:fixed; top:0; left:0; width:100%; height:4px; background:var(--hi); transform-origin:left; transform:scaleX(0); z-index:1000; }
+  .gallery video { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; pointer-events:none; }
+  .gallery a:has(video) { position:relative; }
+  .gallery a:has(video)::after { content:"▶"; position:absolute; inset:0; margin:auto; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:#000a; color:#fff; font-size:1.4rem; }
+  .view video { width:100%; height:100%; object-fit:contain; }
   /* Dark mode */
   :root.dark { --bg:#0f172a; --ink:#e5e7eb; --soft:#cbd5e1; --hi:#60a5fa; color-scheme:dark; }
   .dark section, .dark nav { border-color:#334155; }
@@ -126,6 +130,7 @@
 <div class="wrap">
 
   <nav>
+    <a href="#top">Home</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
@@ -171,7 +176,7 @@
         <ul class="tags"><li>IoT</li><li>ESP32</li><li>Sensors</li><li>Solar power</li><li>Flutter</li></ul>
         <div class="actions">
           <!-- Replace with this project's repository link -->
-          <span class="btn off" title="No repository yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>GitHub</span>
+          <a class="btn" href="https://github.com/Sean060778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.100 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.600 6.4 7A3.4 3.4 0 0 0 9 18.100V22"/></svg>GitHub</a>
           <!-- When there is a demo, change this span to <a class="btn" href="LINK"> and remove "off" -->
           <span class="btn off" title="No live demo yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Live Demo</span>
         </div>
@@ -183,7 +188,7 @@
         <ul class="tags"><li>VirtualBox</li><li>Windows</li><li>Linux</li><li>Squid proxy</li></ul>
         <div class="actions">
           <!-- Replace with this project's repository link -->
-          <span class="btn off" title="No repository yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>GitHub</span>
+          <a class="btn" href="https://github.com/Sean060778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.100 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.600 6.4 7A3.4 3.4 0 0 0 9 18.100V22"/></svg>GitHub</a>
           <!-- When there is a demo, change this span to <a class="btn" href="LINK"> and remove "off" -->
           <span class="btn off" title="No live demo yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Live Demo</span>
         </div>
@@ -195,7 +200,7 @@
         <ul class="tags"><li>PHP</li><li>JavaScript</li><li>CSS</li><li>AJAX</li><li>MySQL</li></ul>
         <div class="actions">
           <!-- Replace with this project's repository link -->
-          <span class="btn off" title="No repository yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7A3.4 3.4 0 0 0 9 18.1V22"/></svg>GitHub</span>
+          <a class="btn" href="https://github.com/Sean060778" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.100 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.600 6.4 7A3.4 3.4 0 0 0 9 18.100V22"/></svg>GitHub</a>
           <!-- When there is a demo, change this span to <a class="btn" href="LINK"> and remove "off" -->
           <span class="btn off" title="No live demo yet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>Live Demo</span>
         </div>
@@ -255,7 +260,10 @@
     <h2>Gallery</h2>
     <div class="carousel">
     <div class="gallery">
-      <!-- Put your pictures in the images folder -->
+      <!-- Put your pictures and videos in the images folder.
+           To add a video, copy this line below the photos and change the file name and title:
+      <a href="images/gallery/video1.mp4" target="_blank" rel="noopener"><video src="images/gallery/video1.mp4#t=0.1" aria-label="My video title" data-desc="" muted playsinline preload="metadata"></video></a>
+      -->
       <a href="images/gallery/gallery1.jpg" target="_blank" rel="noopener"><img src="images/gallery/gallery1.jpg" alt="IoT-Based Retractable Roof System" data-desc="A retractable roof for rice drying areas, protecting against unpredictable rainfall. #capstone #iot #mobileapp #solar"></a>
       <a href="images/gallery/gallery2.jpg" target="_blank" rel="noopener"><img src="images/gallery/gallery2.jpg" alt="Computer Systems Servicing NC II" data-desc=""></a>
       <a href="images/gallery/gallery3.jpg" target="_blank" rel="noopener"><img src="images/gallery/gallery3.jpg" alt="Field Trip 2025" data-desc=""></a>
@@ -308,7 +316,7 @@
     <button type="button" class="close" id="shut" aria-label="Close">✕</button>
   </div>
   <div class="stage">
-    <div class="view"><img id="photo" src="data:," alt="" title="Click to zoom"></div>
+    <div class="view"><img id="photo" src="data:," alt="" title="Click to zoom"><video id="clip" controls playsinline hidden></video></div>
     <button type="button" class="arrow" id="gprev" aria-label="Previous photo">‹</button>
     <button type="button" class="arrow" id="gnext" aria-label="Next photo">›</button>
   </div>
@@ -378,16 +386,23 @@
 
   const links = [...document.querySelectorAll('.gallery a')];
   let photo = 0;
-  links.forEach(link => new Image().src = link.href); // preload so changing photos is instant
+  links.filter(link => link.querySelector('img')).forEach(link => new Image().src = link.href); // preload photos
 
   function showPhoto(i) {
-    animate($('photo'), $('lightbox').open ? Math.sign(i - photo) : 0);
+    const dir = $('lightbox').open ? Math.sign(i - photo) : 0;
     photo = (i + links.length) % links.length;
+    const item = links[photo].querySelector('img, video');
+    const isVideo = item.tagName === 'VIDEO';
+    const title = item.getAttribute(isVideo ? 'aria-label' : 'alt');
+    $('clip').pause();
+    $('clip').hidden = !isVideo;
+    $('photo').style.display = isVideo ? 'none' : '';
     $('photo').classList.remove('zoomed');
-    $('photo').src = links[photo].href;
-    $('photo').alt = links[photo].querySelector('img').alt;
-    $('gtitle').textContent = $('photo').alt;
-    $('caption').textContent = links[photo].querySelector('img').dataset.desc || '';
+    if (isVideo) $('clip').src = links[photo].href;
+    else { $('photo').src = links[photo].href; $('photo').alt = title; }
+    animate(isVideo ? $('clip') : $('photo'), dir);
+    $('gtitle').textContent = title;
+    $('caption').textContent = item.dataset.desc || '';
     $('lightbox').classList.toggle('nodesc', !$('caption').textContent);
     $('gcount').textContent = (photo + 1) + ' / ' + links.length;
   }
@@ -399,10 +414,12 @@
   $('gprev').onclick = () => showPhoto(photo - 1);
   $('gnext').onclick = () => showPhoto(photo + 1);
   $('lightbox').onkeydown = e => {
+    if (e.target === $('clip')) return; // arrow keys skip inside the video
     if (e.key === 'ArrowLeft') showPhoto(photo - 1);
     if (e.key === 'ArrowRight') showPhoto(photo + 1);
   };
   $('shut').onclick = () => $('lightbox').close();
+  $('lightbox').onclose = () => $('clip').pause();
 
   // Carousels: arrows on the sides, auto-slide every 5 seconds, loop at the ends
   document.querySelectorAll('.carousel').forEach(box => {
