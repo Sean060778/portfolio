@@ -653,7 +653,7 @@
   // Pop-up confirmation after the contact form redirects back
   if (new URLSearchParams(location.search).get('sent') === '1') {
     const toast = document.getElementById('sent');
-    toast.textContent = '✓ Message sent! I’ll get back to you soon.';
+    toast.textContent = 'Message sent! I’ll get back to you soon.';
     toast.classList.add('show');
     history.replaceState(null, '', location.pathname + location.hash);
   }
