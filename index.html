@@ -322,14 +322,15 @@
           <li><span class="ci"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></span><div><small>Location</small>Malaubang, Ozamiz City, Misamis Occidental, 7200 — Philippines</div></li>
         </ul>
       </div>
-      <form class="contact-form" action="https://formsubmit.co/seanpaglinawan060778@gmail.com" method="POST">
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <h3>Send a message</h3>
         <p class="intro">Your message will be sent to my email.</p>
-        <input type="hidden" name="_next" value="https://sean-medina-portfolio.vercel.app/#contact">
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">
+        <input type="hidden" name="access_key" value="5ad4957c-9320-4d0e-916b-243c3d7d72b4">
+        <input type="hidden" name="redirect" value="https://sean-medina-portfolio.vercel.app/#contact">
+        <input type="checkbox" name="botcheck" tabindex="-1" style="display:none">
         <label>Name *<input type="text" name="name" placeholder="Your full name" autocomplete="name" required></label>
         <label>Email *<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
-        <label>Subject<input type="text" name="_subject" placeholder="What is this about?"></label>
+        <label>Subject<input type="text" name="subject" placeholder="What is this about?"></label>
         <label>Message *<textarea name="message" rows="5" placeholder="Write your message here…" required></textarea></label>
         <button type="submit">Send message</button>
       </form>
