@@ -671,6 +671,7 @@
       message.textContent = ok ? 'Message sent successfully!' : 'Message not sent. Please try again or email me directly.';
       icon.style.display = ok ? '' : 'none';
       box.hidden = false;
+      box.scrollIntoView({ block: 'center' });
       button.disabled = false;
       button.textContent = 'Send message';
     });
