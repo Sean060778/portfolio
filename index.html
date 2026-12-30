@@ -333,7 +333,6 @@
         <label>Subject<input type="text" name="subject" placeholder="What is this about?"></label>
         <label>Message *<textarea name="message" rows="5" placeholder="Write your message here…" required></textarea></label>
         <button type="submit">Send message</button>
-        <p id="sent" role="status" style="display:none; color:var(--hi); font-weight:800; text-align:center">✓ Message sent! I’ll get back to you soon.</p>
       </form>
     </div>
   </section>
@@ -643,10 +642,20 @@
     });
   })();
 </script>
+<div id="sent" role="status"></div>
+<style>
+  #sent { position:fixed; top:50%; left:50%; translate:-50% -50%; z-index:1001; width:min(90vw,460px); padding:32px 28px; text-align:center; font-size:1.5rem; font-weight:800; line-height:1.4; background:#2563eb; color:#fff; border-radius:16px; box-shadow:0 12px 40px #0008; pointer-events:none; opacity:0; visibility:hidden; }
+  #sent.show { visibility:visible; animation:toast 4s ease forwards; }
+  @keyframes toast { 0% { opacity:0; scale:.85; } 10%, 75% { opacity:1; scale:1; } 100% { opacity:0; scale:1; visibility:hidden; } }
+  @media (prefers-reduced-motion:reduce) { @keyframes toast { 0%, 99% { opacity:1; } 100% { opacity:0; visibility:hidden; } } }
+</style>
 <script>
-  // Show a confirmation after the contact form redirects back
+  // Pop-up confirmation after the contact form redirects back
   if (new URLSearchParams(location.search).get('sent') === '1') {
-    document.getElementById('sent').style.display = 'block';
+    const toast = document.getElementById('sent');
+    toast.textContent = '✓ Message sent! I’ll get back to you soon.';
+    toast.classList.add('show');
+    history.replaceState(null, '', location.pathname + location.hash);
   }
 </script>
 </body>
