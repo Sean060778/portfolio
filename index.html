@@ -326,13 +326,14 @@
         <h3>Send a message</h3>
         <p class="intro">Your message will be sent to my email.</p>
         <input type="hidden" name="access_key" value="5ad4957c-9320-4d0e-916b-243c3d7d72b4">
-        <input type="hidden" name="redirect" value="https://sean-medina-portfolio.vercel.app/#contact">
+        <input type="hidden" name="redirect" value="https://sean-medina-portfolio.vercel.app/?sent=1#contact">
         <input type="checkbox" name="botcheck" tabindex="-1" style="display:none">
         <label>Name *<input type="text" name="name" placeholder="Your full name" autocomplete="name" required></label>
         <label>Email *<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required></label>
         <label>Subject<input type="text" name="subject" placeholder="What is this about?"></label>
         <label>Message *<textarea name="message" rows="5" placeholder="Write your message here…" required></textarea></label>
         <button type="submit">Send message</button>
+        <p id="sent" role="status" style="display:none; color:var(--hi); font-weight:800; text-align:center">✓ Message sent! I’ll get back to you soon.</p>
       </form>
     </div>
   </section>
@@ -641,6 +642,12 @@
       timer = setTimeout(() => link.textContent = label, 3000);
     });
   })();
+</script>
+<script>
+  // Show a confirmation after the contact form redirects back
+  if (new URLSearchParams(location.search).get('sent') === '1') {
+    document.getElementById('sent').style.display = 'block';
+  }
 </script>
 </body>
 </html>
