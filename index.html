@@ -539,7 +539,7 @@
     const birthday = month === 11 && today.getDate() === 30; // November 30
     const test = new URLSearchParams(location.search).get('effect');
     const effect = test || (birthday ? 'birthday' : month === 1 && today.getDate() !== 1 ? undefined : effects[month]);
-    if (!effect) return;
+    if (!effect || effect === 'none') return;
     const colors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#a855f7'];
 
     const canvas = document.createElement('canvas');
