@@ -546,6 +546,9 @@
     const canvas = document.createElement('canvas');
     canvas.setAttribute('aria-hidden', 'true');
     canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;opacity:.7';
+    // Show effects only in the side margins, never over the 900px content
+    const mask = 'linear-gradient(90deg, #000 calc(50% - 480px), transparent 0 calc(50% + 480px), #000 0)';
+    canvas.style.maskImage = canvas.style.webkitMaskImage = mask;
     document.body.append(canvas);
     const ctx = canvas.getContext('2d');
 
@@ -565,7 +568,8 @@
         wait -= seconds;
         if (wait <= 0) {
           wait = 0.4 + Math.random() * 0.6;
-          const x = canvas.width * (0.1 + Math.random() * 0.8);
+          const side = Math.max(0, (canvas.width - 960) / 2);
+          const x = Math.random() < 0.5 ? Math.random() * side : canvas.width - Math.random() * side;
           const y = canvas.height * (0.1 + Math.random() * 0.45);
           const color = colors[Math.floor(Math.random() * colors.length)];
           for (let n = 0; n < 40; n++) {
