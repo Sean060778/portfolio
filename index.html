@@ -532,10 +532,10 @@
 <script>
   // Seasonal effects: month number (1 = January, 12 = December) and what falls
   (() => {
-    const effects = { 1: 'confetti', 10: 'halloween', 12: 'snow' };
+    const effects = { 1: 'fireworks', 10: 'halloween', 12: 'snow' };
     const today = new Date();
     const month = today.getMonth() + 1;
-    // January's confetti shows on January 1 only
+    // January's fireworks show on January 1 only
     const birthday = month === 11 && today.getDate() === 30; // November 30
     const effect = birthday ? 'birthday' : month === 1 && today.getDate() !== 1 ? undefined : effects[month];
     if (!effect) return;
@@ -553,6 +553,42 @@
     }
     addEventListener('resize', resize);
     resize();
+
+    // Fireworks: bursts of sparks that spread out, drop and fade
+    if (effect === 'fireworks') {
+      let sparks = [], previous = performance.now(), wait = 0;
+      (function burst(now) {
+        const seconds = Math.min(Math.max(now - previous, 0) / 1000, 0.05);
+        previous = now;
+        wait -= seconds;
+        if (wait <= 0) {
+          wait = 0.4 + Math.random() * 0.6;
+          const x = canvas.width * (0.1 + Math.random() * 0.8);
+          const y = canvas.height * (0.1 + Math.random() * 0.45);
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          for (let n = 0; n < 40; n++) {
+            const angle = n / 40 * Math.PI * 2;
+            const power = 60 + Math.random() * 100;
+            sparks.push({ x, y, vx: Math.cos(angle) * power, vy: Math.sin(angle) * power, life: 1.4, color });
+          }
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        sparks = sparks.filter(p => (p.life -= seconds) > 0);
+        sparks.forEach(p => {
+          p.vy += 60 * seconds; // gravity
+          p.x += p.vx * seconds;
+          p.y += p.vy * seconds;
+          ctx.globalAlpha = Math.min(1, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(burst);
+      })(previous);
+      return;
+    }
 
     const flakes = Array.from({ length: innerWidth < 600 ? 25 : 60 }, () => ({
       x: Math.random() * innerWidth,
@@ -586,7 +622,7 @@
         } else if (effect === 'halloween') {
           ctx.font = `${10 + f.r * 4}px system-ui`;
           ctx.fillText(f.emoji, f.x, f.y);
-        } else if (effect === 'confetti' || effect === 'birthday') {
+        } else if (effect === 'birthday') {
           ctx.fillStyle = f.color;
           ctx.fillRect(f.x, f.y, f.r * 2.5, f.r * 4 * Math.abs(Math.sin(f.sway * 3)) + 1); // flips as it falls
         } else {
